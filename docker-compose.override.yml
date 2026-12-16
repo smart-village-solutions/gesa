@@ -1,0 +1,21 @@
+# Development only. `docker compose up` loads this automatically; production
+# passes -f explicitly and therefore skips it.
+services:
+  react:
+    volumes:
+      - ./react/src:/app/src
+      - ./react/public:/app/public
+      - ./react/index.html:/app/index.html
+      - ./react/vite.config.js:/app/vite.config.js
+      - ./react/tailwind.config.js:/app/tailwind.config.js
+      - ./react/postcss.config.js:/app/postcss.config.js
+  fastapi:
+    command: sh -c "./prestart.sh && exec uvicorn main:app --host 0.0.0.0 --port 3001 --reload"
+    volumes:
+      - ./fastapi/app:/app
+  email-worker:
+    volumes:
+      - ./fastapi/app:/app
+  check-worker:
+    volumes:
+      - ./fastapi/app:/app

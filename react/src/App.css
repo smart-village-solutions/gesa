@@ -1,0 +1,40 @@
+.dropYep {
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+    border-radius: 3px;
+}
+
+.dropYep:hover {
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 8px 16px -4px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+
+.dropShadowStatic {
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+    border-radius: 3px;
+}
+
+.link-blue {
+    color: #0072ee;
+    cursor: pointer;
+}
+
+.link-blue:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+
+.link-green {
+    color: #e3fa18;
+    cursor: pointer;
+}
+
+.link-green:hover {
+    text-decoration: underline;
+    color: #a1b112;
+}
+
+@media print {
+    .noprint {
+        visibility: hidden;
+        display: none !important;
+    }
+}

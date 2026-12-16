@@ -1,0 +1,4 @@
+services:
+  react:
+    build:
+      dockerfile: Dockerfile_prod

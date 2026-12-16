@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head>
+    <title>GESA E-Mail</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        #outlook a {
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        table,
+        td {
+            border-collapse: collapse;
+            mso-table-lspace: 0;
+            mso-table-rspace: 0;
+        }
+
+
+        p {
+            display: block;
+            margin: 13px 0;
+        }
+        a.button {
+            padding: 15px;
+            border: 1px;
+            border-radius: 3px;
+            color: white;
+            background-color: #0056b3;
+            text-decoration: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;500;600&amp;display=swap" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&amp;display=swap" rel="stylesheet" type="text/css" />
+    <style>
+        @import url(https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;500;600&amp;display=swap);
+        @import url(https://fonts.googleapis.com/css2?family=Montserrat&amp;display=swap);
+    </style>
+    <style>
+        @media only screen and (min-width:480px) {
+            .mj-column-per-100 {
+                width: 100% !important;
+                max-width: 100%;
+            }
+        }
+    </style>
+    <style>
+        @media only screen and (max-width:480px) {
+            table.mj-full-width-mobile {
+                width: 100% !important;
+            }
+
+            td.mj-full-width-mobile {
+                width: auto !important;
+            }
+        }
+    </style>
+    <style>
+        a,
+        span,
+        td,
+        th {
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+    </style>
+</head>
+
+<body style="background-color:#cccccc; font-family:Roboto, sans-serif;">
+<!-- this ensures Gmail doesn't trim the email -->
+
+<div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;"> GESA E-Mail </div>
+<div style="background-color    :#ffffff;">
+    <div>
+        <div style="background-color: #0465a3; justify-content: center; display: flex">
+            <img  style="padding: 10px; margin: 20px; width: 30%; background-color: rgba(255,255,255,0.6);"
+                  alt="Logo" src="https://www.gesundheits-und-sozialatlas-havelland.de/GESA_Logo_2.png"/>
+        </div>
+    </div>
+    <div style="padding: 20px; margin-left: 40px; margin-right: 40px; margin-bottom: 40px; margin-top: 40px; background-color: #f3f3f3">
+        <h1>{{ title }}</h1>
+        {% if not review_offer %}
+        <div>Hallo {{ username }},</div>
+        {% endif %}
+        {% if has_text %}
+        <div><p>{{ text }}</p></div>
+        {% endif %}
+        {% if delete_offer_approved %}
+        <div>
+            <p>Ihre Löschanfrage für das Angebot <i>{{ offer_name }}</i> wurde erfolgreich genehmigt. Vielen Dank für Ihren Beitrag bei GESA!</p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if new_offer_approved %}
+        <div>
+            <p>Ihr Angebot <i>{{ offer_name }}</i> wurde erfolgreich genehmigt. Vielen Dank für Ihren Beitrag bei GESA!</p>
+            <p>Sie können Ihr Angebot nun unter folgendem Link einsehen: <a href="{{ offer_link }}">{{ offer_link }}</a></p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if edit_offer_approved %}
+        <div>
+            <p>Ihr Änderungsvorschlag für das Angebot <i>{{ offer_name }}</i> wurde erfolgreich genehmigt. Vielen Dank für Ihren Beitrag bei GESA!</p>
+            <p>Sie können das geänderte Angebot nun unter folgendem Link einsehen: <a href="{{ offer_link }}">{{ offer_link }}</a></p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if delete_offer_declined %}
+        <div>
+            <p>Ihre Löschanfrage für das Angebot <i>{{ offer_name }}</i> wurde leider von einem GESA-Administrator abgelehnt.</p>
+            <p>Der Grund für die Ablehnung Ihres Löschantrags ist:</p>
+            <p><i>{{ decline_reason }}</i></p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if edit_offer_declined %}
+        <div>
+            <p>Ihr Änderungsvorschlag für das Angebot <i>{{ offer_name }}</i> wurde leider von einem GESA-Administrator abgelehnt.</p>
+            <p>Der Grund für die Ablehnung Ihres Änderungsvorschlag ist:</p>
+            <p><i>{{ decline_reason }}</i></p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if new_offer_declined %}
+        <div>
+            <p>Ihr neues Angebot <i>{{ offer_name }}</i> wurde leider von einem GESA-Administrator abgelehnt.</p>
+            <p>Grund für die Ablehnung Ihres Angebotes ist:</p>
+            <p><i>{{ decline_reason }}</i></p>
+            <p></p>
+            <p>Viele Grüße</p>
+            <p>Das GESA-Administrations-Team</p>
+        </div>
+        {% endif %}
+        {% if confirmation_email %}
+        <div>
+            <p>
+                Aufgrund von Datenschutzbestimmungen müssen Sie Ihre Einwilligung zur Datenverarbeitung nochmals bestätigen
+                (Double-Opt-In). Bitte bestätigen Sie Ihr Einverständnis zur Verarbeitung Ihrer Daten mit einem Klick
+                auf den folgenden Button.
+            </p>
+            <div style="width: 100%; display: flex; justify-content: center">
+                <a style="width: 100%" class="button" href="{{ confirmation_email_link }}">
+                    <div style="display: flex; justify-content: center">
+                        Zustimmen
+                    </div>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        {% if review_offer %}
+        <div>
+            <p>Sehr geehrte {{ offer_name }},</p>
+            <p>
+                Ihr Angebot und Ihre Kontaktdaten sind im Gesundheits- und Sozialatlas des Landkreises Havelland –
+                GESA eingetragen.
+            </p>
+            <p>
+                Im Rahmen des Qualitätsprozesses werden alle Einträge einmal jährlich auf Aktualität und
+                Vollständigkeit überprüft.
+            </p>
+            <p>
+                Wir bitten Sie, die Angaben zu Ihrem Angebot <i>{{ offer_name }}</i> zu überprüfen und bei Bedarf
+                zu aktualisieren, damit alle Informationen im Gesundheits- und Sozialatlas Havelland stets aktuell
+                und korrekt sind.
+            </p>
+            <p>
+                Bitte klicken Sie auf den folgenden Button, um Ihr Angebot zu überprüfen und ggf. Änderungen
+                einzureichen:
+            </p>
+            <div style="width: 100%; display: flex; justify-content: center; margin: 20px 0;">
+                <a class="button" href="{{ edit_link }}">
+                    <div style="display: flex; justify-content: center">
+                        Angebot überprüfen und aktualisieren
+                    </div>
+                </a>
+            </div>
+            <p>
+                Vielen Dank, dass Sie uns dabei unterstützen, unseren regionalen Online-Atlas auf dem neuesten
+                Stand zu halten!
+            </p>
+            <p></p>
+            <p>Mit freundlichen Grüßen</p>
+            <p>Das GESA-Administrations-Team</p>
+            <p>Kontakt: <a href="mailto:info@gesa-havelland.de">info@gesa-havelland.de</a></p>
+        </div>
+        <img src="{{ pixel_url }}" width="1" height="1" style="display:none;" alt="" />
+        {% endif %}
+    </div>
+    <!-- CUSTOMIZE: FOOTER START -->
+    <table role="presentation" style="background: #cccccc;width:100%;">
+        <tbody>
+        <tr>
+            <td>
+                <div style="margin:0 auto;max-width:540px;">
+                    <table role="presentation" style="width:100%;">
+                        <tbody>
+                        <tr>
+                            <td style="direction:ltr;;padding:20px 0;text-align:center;">
+                                <div class="mj-column-per-100 mj-outlook-group-fix" style="text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+                                    <table role="presentation" style="vertical-align:top;">
+                                        <tbody>
+                                        <tr>
+                                            <td style="padding:10px 10px;word-break:break-word;">
+                                                <div style="font-family:Roboto, sans-serif;font-weight:400;line-height:24px;text-align:left;color:#999999;">
+                                                    Gesundheits- & Sozialatlas des Landkreises Havelland<br>
+                                                    Gesundeitsamt<br>
+                                                    Platz der Freiheit 1, 14712 Rathenow<br>
+                                                    E-Mail: info@gesa-havelland.de  <br>
+                                                    <a style="font-family:Roboto, sans-serif;font-weight:400;line-height:24px;text-align:left;color:#999999" href="https://www.gesundheits-und-sozialatlas-havelland.de/">https://www.gesundheits-und-sozialatlas-havelland.de/</a> <br>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% if not review_offer %}
+                                        <tr>
+                                            <td style="padding:10px 10px;word-break:break-word;">
+                                                <div style="font-family:Roboto, sans-serif;font-weight:400;line-height:24px;text-align:left;color:#999999;">
+                                                    Sie haben diese E-Mail bekommen, weil Sie sich auf der GESA-Seite einen Antrag gestellt haben. <br>
+                                            </td>
+                                        </tr>
+                                        {% endif %}
+                                        </tbody></table>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <img style="width: 100%;object-fit: cover;"
+         alt="Banner"
+         src="https://www.gesundheits-und-sozialatlas-havelland.de/hvl_banner.jpeg"/>
+    <!-- CUSTOMIZE: FOOTER END -->
+</div>
+<!-- this ensures Gmail doesn't trim the email -->
+<span style="opacity: 0"> {{ randomness }} </span>
+</body>
+</html>

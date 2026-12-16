@@ -1,0 +1,107 @@
+# Base stack. Development: `docker compose up -d` (also loads
+# docker-compose.override.yml: source mounts, hot reload, Vite dev server).
+# Production: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`.
+services:
+  react:
+    tty: true
+    build:
+      context: react/
+    ports:
+      # Production: REACT_BIND=127.0.0.1 in .env, so only the host's HTTPS proxy
+      # reaches it. Open to all (default) for development servers.
+      - '${REACT_BIND:-0.0.0.0}:${REACT_PORT:-5173}:5173'
+    networks:
+      - gesa-network
+    depends_on:
+      - fastapi
+    restart: unless-stopped
+  fastapi:
+    depends_on:
+      - db
+    build:
+      context: fastapi/
+    # Only reachable from this host. The site reaches the API through nginx
+    # (/api/) on the internal network, so it never has to be public.
+    ports:
+      - '127.0.0.1:${FASTAPI_PORT:-3001}:3001'
+    networks:
+      - gesa-network
+    env_file: .env
+    restart: unless-stopped
+  email-worker:
+    depends_on:
+      - db
+    build:
+      context: fastapi/
+    command: python email_worker.py
+    networks:
+      - gesa-network
+    env_file: .env
+    restart: unless-stopped
+  check-worker:
+    depends_on:
+      - db
+    build:
+      context: fastapi/
+    command: python check_worker.py
+    networks:
+      - gesa-network
+    env_file: .env
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Only reachable from this host (backups, seed scripts), never from outside.
+    ports:
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
+    volumes:
+      # Named after the major version: Postgres cannot open another major's
+      # data directory, upgrades go through pg_dump/restore (see README).
+      - pgdata17:/var/lib/postgresql/data
+    networks:
+      - gesa-network
+    restart: unless-stopped
+  matomo-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - '127.0.0.1:${MATOMO_DB_PORT:-3306}:3306'
+    volumes:
+      - mysqldata:/var/lib/mysql
+    networks:
+      - gesa-network
+    restart: unless-stopped
+  matomo:
+    image: matomo:5-apache
+    # Pre-fills the database step of Matomo's installation assistant.
+    environment:
+      MATOMO_DATABASE_HOST: matomo-db
+      MATOMO_DATABASE_USERNAME: ${MYSQL_USER}
+      MATOMO_DATABASE_PASSWORD: ${MYSQL_PASSWORD}
+      MATOMO_DATABASE_DBNAME: ${MYSQL_DATABASE}
+    depends_on:
+      - matomo-db
+    # Public access goes through the site's nginx at /matomo/ (react/nginx.conf).
+    # This port is only for checks on the server itself.
+    ports:
+      - '127.0.0.1:${MATOMO_PORT:-8080}:80'
+    volumes:
+      - matomodata:/var/www/html
+      - ./matomo/common.config.ini.php:/var/www/html/config/common.config.ini.php:ro
+    networks:
+      - gesa-network
+    restart: unless-stopped
+volumes:
+  pgdata17:
+  mysqldata:
+  matomodata:
+networks:
+  gesa-network:
+    name: gesa-network

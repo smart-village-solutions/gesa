@@ -1,0 +1,19 @@
+# Direct dependencies. requirements.txt pins these and everything they pull in;
+# regenerate it after changing this file (see README, "Abhängigkeiten aktualisieren").
+fastapi
+uvicorn[standard]
+psycopg2-binary
+sqlalchemy
+alembic
+pyjwt
+bcrypt
+python-multipart
+wait-for-it
+geopy
+redmail
+pandas
+openpyxl
+xlsxwriter
+httpx
+trafilatura
+jinja2

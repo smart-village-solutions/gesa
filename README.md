@@ -99,8 +99,21 @@ Weiterleitung nach dem Login dort bleiben, setzt `matomo/common.config.ini.php`
 den Container eingebunden und gilt für jede Installation; Matomos eigene
 `config.ini.php` liegt im Volume `matomodata`.
 
+Im Adminbereich führt der Menüpunkt „Webanalyse (Matomo)“ dorthin. Matomo hat eigene
+Benutzerkonten, unabhängig von den GESA-Admins.
+
 Bei einer neuen Installation zeigt Matomo beim ersten Aufruf von `/matomo/` den
 Installationsassistenten. Die Datenbankangaben sind aus `.env` vorausgefüllt.
+
+Matomo akzeptiert nur die Adressen, unter denen es eingerichtet wurde. Wird es unter
+einer anderen Adresse aufgerufen (z.B. einer Testdomain vor dem Umzug), erscheint eine
+Warnung „Matomo has been configured to run at this address“ und die Anmeldung schlägt
+fehl. Dann die Adresse in `config.ini.php` ergänzen, mit Port, falls einer in der
+Adresse steht:
+
+```bash
+docker compose exec matomo sh -c 'sed -i "/^\[General\]/a trusted_hosts[] = \"test.example.org\"" config/config.ini.php'
+```
 
 Das Tracking-Snippet steht in `react/index.html` (Tracker-URL und `setSiteId`). Es zeigt
 fest auf die Produktivdomain; wer die Domain wechselt, passt es dort an. Auch lokale
@@ -127,7 +140,9 @@ Entwicklungsinstanzen melden ihre Seitenaufrufe dorthin.
 
 3. Alles starten. Das Backend spielt dabei fehlende Migrationen ein. Danach die alte
    Matomo-Konfiguration übernehmen und unter `[database]` das neue `MYSQL_PASSWORD`
-   eintragen (sonst startet Matomo den Installationsassistenten):
+   eintragen (sonst startet Matomo den Installationsassistenten). Läuft der neue Server
+   zunächst unter einer anderen Adresse, diese unter `trusted_hosts[]` ergänzen (siehe
+   Matomo):
 
    ```bash
    docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d

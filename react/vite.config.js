@@ -24,6 +24,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       },
+      // Same as /matomo/ in react/nginx.conf, so the admin link works in development.
+      '^/matomo/': {
+        target: 'http://matomo:80',
+        rewrite: (path) => path.replace(/^\/matomo/, ''),
+        headers: { 'X-Forwarded-Uri': '/matomo' },
+      },
     },
   }
 })
